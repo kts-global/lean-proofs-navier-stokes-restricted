@@ -12,11 +12,14 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Fetch the commit (no third-party action)
+        env:
+          TOKEN: ${{ github.token }}
         run: |
-          git init . && git remote add origin "https://github.com/${{ github.repository }}" && git fetch --depth 1 origin "${{ github.sha }}" && git checkout FETCH_HEAD
+          git init . && git remote add origin "https://github.com/${{ github.repository }}" && git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch --depth 1 origin "${{ github.sha }}" && git checkout FETCH_HEAD
       - name: Install elan (the Lean version is pinned by lean-toolchain)
         run: curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Verify (cache-assisted)
+        shell: bash
         run: |
           lake exe cache get
           lake build
