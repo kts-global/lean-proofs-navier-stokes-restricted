@@ -1,0 +1,24 @@
+name: verify (cache-assisted)
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: read
+jobs:
+  cache-assisted:
+    # The Mathlib proof cache (lake exe cache get) IS used here. This job builds this project from source against that cache.
+    # This is not a from-source build of Mathlib.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Fetch the commit (no third-party action)
+        run: |
+          git init . && git remote add origin "https://github.com/${{ github.repository }}" && git fetch --depth 1 origin "${{ github.sha }}" && git checkout FETCH_HEAD
+      - name: Install elan (the Lean version is pinned by lean-toolchain)
+        run: curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify (cache-assisted)
+        run: |
+          lake exe cache get
+          lake build
+          lake env lean Audit.lean | tee audit.out
+          ! grep -q sorryAx audit.out
