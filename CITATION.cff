@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it."
+title: "Lean 4 - Proof - Navier-Stokes restricted-data results"
+type: software
+repository-code: "https://github.com/kts-global/lean-proofs-navier-stokes-restricted"
+authors:
+  - family-names: "Jacobs"
+    given-names: "Tim"
+    affiliation: "KTS Global"
+    orcid: "https://orcid.org/0009-0008-7130-1448"
+version: "0.1.0"
+abstract: "Lean 4 proofs of smooth global existence for Navier-Stokes under explicit extra conditions on the initial data, periodic and whole space. Statements A and B remain open."
+keywords: ["Lean 4", "Navier-Stokes", "formal verification"]
+references:
+  - type: article
+    title: "A quantitative formulation of the global regularity problem for the periodic Navier-Stokes equation"
+    authors: [{family-names: "Tao", given-names: "Terence"}]
+    year: 2007
+    doi: "10.48550/arXiv.0710.1604"
+  - type: report
+    title: "Existence and smoothness of the Navier-Stokes equation"
+    authors: [{family-names: "Fefferman", given-names: "Charles L."}]
