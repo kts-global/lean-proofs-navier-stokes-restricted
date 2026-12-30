@@ -1,0 +1,8 @@
+Restricted Navier-Stokes results - Tim Jacobs (KTS Global)
+
+Upstream-derived files under NavierStokes/ (ProblemStatement, R3/ProblemStatement, PeriodicViscosityUniqueness, PeriodicUniqueness,
+  ComparatorBridge, PeriodicIntegration, ComparatorDefinitions) come from OpenAI, openai/NavierStokesAndEuler at commit
+  f9e8bc5b38b6e212696e8a30e3e91517af887bbd (Apache-2.0); comments removed, and in places an import line changed.
+  NavierStokes/ComparatorDefinitions.lean keeps its Formal Conjectures Authors header.
+
+The Apache-2.0 text is in LICENSE-APACHE.
